@@ -1,5 +1,5 @@
 // filepath: /Users/dimuth/Documents/work/dimuth-portfolio/src/test/setupTests.ts
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import * as React from "react";
 import { TextEncoder, TextDecoder } from "util";
 import { vi } from "vitest";
@@ -55,17 +55,19 @@ vi.mock("next/image", () => ({
     React.createElement("img", { ...props, alt: props.alt ?? "" }),
 }));
 
-// JSDOM polyfills
-Object.defineProperty(window, "matchMedia", {
-  writable: true,
-  value: vi.fn().mockImplementation((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-});
+// JSDOM polyfills (skipped for tests that opt into the node environment)
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}

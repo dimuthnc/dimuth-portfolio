@@ -76,7 +76,7 @@ export function Hero({ profile, articleCount }: { profile: Profile; articleCount
             fill
             className="object-cover"
             sizes="10rem"
-            priority
+            preload
           />
         </div>
         {years !== undefined ? (

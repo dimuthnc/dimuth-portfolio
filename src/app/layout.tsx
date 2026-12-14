@@ -86,7 +86,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={fontVars}>
+    <html lang="en" suppressHydrationWarning className={fontVars} data-scroll-behavior="smooth">
       <body className="fx-page flex min-h-dvh flex-col">
         <ThemeProvider
           attribute={["class", "data-fx-theme"]}
