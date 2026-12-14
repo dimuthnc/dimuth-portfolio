@@ -6,6 +6,7 @@ import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { getSiteUrl, defaultOgImage } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ToasterClient } from "@/components/toaster-client";
 
 /* The four faces the design system declares (theme/tokens.css). next/font
@@ -103,6 +104,8 @@ export default function RootLayout({
         </ThemeProvider>
         {/* Vercel Web Analytics */}
         <Analytics />
+        {/* Vercel Speed Insights (Core Web Vitals) */}
+        <SpeedInsights />
       </body>
     </html>
   );
