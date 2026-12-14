@@ -9,7 +9,7 @@ A performant, accessible portfolio built with Next.js (App Router), TypeScript, 
 - Automated sitemap/robots
 
 ## Requirements
-- Node.js 20+
+- Node.js 24+ (LTS; the test toolchain requires Node 22.22+ or 24.15+)
 - npm 9+
 
 ## Getting started
