@@ -12,6 +12,7 @@ describe("ThemeToggle", () => {
       </ThemeProvider>
     );
 
+    await userEvent.click(screen.getByLabelText("Colour theme"));
     const darkBtn = screen.getByRole("button", { name: /set dark theme/i });
     await userEvent.click(darkBtn);
 
@@ -22,6 +23,7 @@ describe("ThemeToggle", () => {
     // next-themes stores preference in localStorage under key 'theme'
     expect(window.localStorage.getItem("theme")).toBe("dark");
 
+    await userEvent.click(screen.getByLabelText("Colour theme"));
     const lightBtn = screen.getByRole("button", { name: /set light theme/i });
     await userEvent.click(lightBtn);
 

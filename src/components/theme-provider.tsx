@@ -5,8 +5,8 @@ import { ThemeProvider as NextThemesProvider } from 'next-themes'
 
 /**
  * Sets both the `.dark` / `.light` class (Tailwind's darkMode: "class") and
- * `data-fx-theme` on <html>, which is the switch theme/tokens.css reads for
- * its light palette.
+ * `data-fx-theme` on <html>, which is the switch theme/studio.css reads for
+ * its dark palette.
  */
 export function ThemeProvider({
   children,

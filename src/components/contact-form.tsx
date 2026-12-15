@@ -83,7 +83,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5">
         <div>
           <Label htmlFor={nameId}>Name</Label>
           <Input id={nameId} name="name" autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} aria-describedby={errors.name ? nameId + "-err" : undefined} required />

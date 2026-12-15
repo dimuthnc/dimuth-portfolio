@@ -1,6 +1,7 @@
 import { loadProfile } from "@/lib/content";
 import ContactForm from "@/components/contact-form";
-import { Mail, Phone } from "lucide-react";
+import { SocialLinks } from "@/components/social-links";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { canonical, defaultOgImage } from "@/lib/seo";
 
@@ -25,41 +26,18 @@ export default async function ContactPage() {
   const phone = profile.phone;
 
   return (
-    <div className="fx-shell fx-shell--narrow">
-      <header className="site-pagehead">
-        <p className="fx-eyebrow">
-          Contact{profile.city ? <><span className="fx-dot" aria-hidden />{profile.city}</> : null}
-        </p>
-        <h1 className="fx-title">Say hello.</h1>
-        <p className="fx-lead mt-4">I’d love to hear from you. Send me a message and I’ll get back to you.</p>
-      </header>
-
-      <section aria-labelledby="contact-direct">
-        <h2 id="contact-direct" className="sr-only">Direct contact</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="fx-panel">
-            <div className="fx-panel__head">
-              <Mail aria-hidden className="size-4 text-ink-faint" />
-              <span className="fx-panel__label">Email</span>
-            </div>
-            <a href={`mailto:${email}`} className="fx-link break-all">{email}</a>
-          </div>
-          <div className="fx-panel">
-            <div className="fx-panel__head">
-              <Phone aria-hidden className="size-4 text-ink-faint" />
-              <span className="fx-panel__label">Phone</span>
-            </div>
-            <a href={`tel:${phone.replace(/\s+/g, "")}`} className="fx-link">{phone}</a>
-          </div>
+    <div className="fx-shell studio-contact">
+      <div>
+        <h1 className="fx-title">Say hello<span>.</span></h1>
+        <p className="fx-lead mt-3 mb-8">Have a question about a post or a project in mind?</p>
+        <div className="grid justify-items-start gap-3">
+          <a href={`mailto:${email}`} className="fx-link">{email} <ArrowUpRight aria-hidden /></a>
+          <a href={`tel:${phone.replace(/[^+0-9]/g, "")}`} className="fx-link">{phone} <ArrowUpRight aria-hidden /></a>
         </div>
-      </section>
-
-      {/* A person writing to me — amber. */}
-      <section aria-labelledby="contact-form" className="fx-panel fx-panel--human mt-6">
-        <div className="fx-panel__head">
-          <span className="fx-panel__label">Message</span>
-        </div>
-        <h2 id="contact-form" className="site-h3 mb-6">Send a message</h2>
+        <div className="studio-actions"><SocialLinks links={profile.links} /></div>
+      </div>
+      <section aria-labelledby="contact-form" className="site-section">
+        <h2 id="contact-form" className="sr-only">Send a message</h2>
         <ContactForm />
       </section>
     </div>

@@ -1,37 +1,16 @@
-import Link from "next/link"
-import { loadBlogs, loadProfile } from "@/lib/content"
+import { Rss } from "lucide-react"
+import { loadProfile } from "@/lib/content"
+import { SocialLinks } from "./social-links"
 
-function monthYear(iso: string) {
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "short" })
-}
-
-/**
- * The persistent status strip. One honest piece of state — when something
- * was last published here — and nothing decorative.
- */
 export async function SiteFooter() {
-  const [posts, profile] = await Promise.all([loadBlogs(), loadProfile()])
-  const latest = posts[0]
-  const year = new Date().getFullYear()
-
+  const profile = await loadProfile()
   return (
-    <footer className="fx-shell mt-16">
-      <div className="fx-statusbar">
-        <span className="fx-pulse" aria-hidden />
-        {latest ? <span>Last published {monthYear(latest.date)}</span> : <span>Online</span>}
-        <span className="fx-dot" aria-hidden />
-        <Link href="/rss.xml" className="fx-link" target="_blank" rel="noopener noreferrer">
-          RSS
-        </Link>
-        <span className="fx-statusbar__end">
-          © {year} {profile.name}
-          {profile.city ? ` · ${profile.city}` : null}
-        </span>
-      </div>
+    <footer className="fx-shell studio-footer">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <SocialLinks links={profile.links} />
+      <a href="/rss.xml" target="_blank" rel="noopener" className="fx-link">
+        <Rss aria-hidden /> RSS
+      </a>
     </footer>
   )
 }
-
-export default SiteFooter
