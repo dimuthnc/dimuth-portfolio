@@ -16,7 +16,7 @@ describe("Navbar", () => {
       </ThemeProvider>
     );
 
-    ["Home", "Blog", "About", "Portfolio", "Contact"].forEach((name) => {
+    ["Home", "Blog", "About & CV", "Projects", "Contact"].forEach((name) => {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     });
   });

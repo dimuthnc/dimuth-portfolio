@@ -4,6 +4,7 @@ import * as React from "react";
 import { vi } from "vitest";
 
 vi.mock("@/lib/mdx", () => ({
+  articleHeadings: () => {},
   getMdxPost: async () => ({
     slug: "test",
     frontmatter: { title: "Hello", date: new Date().toISOString(), tags: ["x"], description: "desc" },

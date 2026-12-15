@@ -4,15 +4,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-/**
- * Thin wrapper over the library's `.fx-button`. Variants map to the library
- * modifiers (and two site modifiers defined in globals.css):
- *   default — teal wash, the standard action
- *   quiet   — outlined, secondary action
- *   ghost   — no border or wash, for toolbars
- *   signal  — coral, a warning action
- *   link    — inline `.fx-link`
- */
 const buttonVariants = cva("fx-button", {
   variants: {
     variant: {

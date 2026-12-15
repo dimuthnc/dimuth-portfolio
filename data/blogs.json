@@ -45,15 +45,6 @@
     "tags": ["JAX-RS", "REST", "Java", "Interceptors", "Filters"],
     "excerpt": "This article explains how to pass parameters between JAX-RS WriterInterceptor and ReaderInterceptor."
   },
-  {
-    "type": "external",
-    "title": "Passing parameters between JAX-RS WriterInterceptor and ReaderInterceptor",
-    "url": "https://medium.com/@dimuthcse/passing-parameters-between-jax-rs-writerinterceptor-and-readerinterceptor-9e63f781d95",
-    "source": "Medium",
-    "date": "2020-01-20",
-    "tags": ["JAX-RS", "REST", "Java", "Interceptors", "Filters"],
-    "excerpt": "This article explains how to pass parameters between JAX-RS WriterInterceptor and ReaderInterceptor."
-  },
 
 
   {
@@ -125,6 +116,7 @@
     "type": "internal",
 
     "title": "A Simple Local Kafka Setup Using Docker Compose",
+    "shortTitle": "Local Kafka with Docker Compose",
     "slug": "kafka-docker-compose-setup-blog",
     "source": "dimuthmenikgama.com",
     "date": "2025-11-08",
@@ -134,6 +126,7 @@
   {
     "type": "internal",
     "title": "An Introduction into Kafka World",
+    "shortTitle": "An introduction to Kafka",
     "slug": "introduction-to-kafka",
     "source": "dimuthmenikgama.com",
     "date": "2025-12-14",
@@ -143,6 +136,7 @@
   {
     "type": "internal",
     "title": "Blueprint: Persist Kafka Audit Messages to Postgres with Kafka Connect (No Schema Registry Required)",
+    "shortTitle": "From Kafka to Postgres with Kafka Connect",
     "slug": "kafka-postgresql-data-pipeline",
     "source": "dimuthmenikgama.com",
     "date": "2026-02-18",
@@ -153,6 +147,7 @@
     "type": "internal",
 
     "title": "S3 Manager — A Self-Hosted Web UI for Managing S3-Compatible Storage Buckets",
+    "shortTitle": "S3 Manager, a self-hosted web UI",
     "slug": "s3-manager",
     "source": "dimuthmenikgama.com",
     "date": "2026-03-16",
@@ -162,6 +157,7 @@
   {
     "type": "internal",
     "title": "Blueprint Part 2: Running the Kafka Connect Postgres Sink on a Secured Kafka Cluster (Group IDs, ACLs and Authorization Failures)",
+    "shortTitle": "Kafka Connect on a secured cluster",
     "slug": "kafka-connect-secured-cluster-part-2",
     "source": "dimuthmenikgama.com",
     "date": "2026-10-06",

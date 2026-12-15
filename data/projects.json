@@ -1,10 +1,10 @@
 [
   {
     "kind": "site",
-    "title": "Expense Manager Application",
-    "description": "A full-stack expense manager application that works offline and built with HTML, CSS and Vanila JavaScript.",
+    "title": "Expense Manager",
+    "description": "An offline expense tracker built with vanilla JavaScript.",
     "url": "https://personal-expense-manager.pages.dev",
-    "secondaryUrl": "https://github.com/dimuthnc/jwt-decoder",
+    "secondaryUrl": "https://github.com/dimuthnc/expense-tracker",
     "tags": ["HTML","CSS", "JavaScript"],
     "thumbnail": "/images/projects/em.png",
     "date": "2025-10-01",
@@ -13,7 +13,7 @@
   {
     "kind": "site",
     "title": "Portfolio v2",
-    "description": "Second iteration of my personal site.",
+    "description": "The second version of my personal site, built with Next.js and MDX.",
     "url": "https://dimuthmenikgama.com",
     "secondaryUrl": "https://github.com/dimuthnc/dimuth-portfolio",
     "tags": ["NextJS","TypeScript", "MDX", "Tailwind"],
@@ -23,8 +23,8 @@
   },
   {
     "kind": "repo",
-    "title": "REST API for converting JSON to AVRO",
-    "description":  "A simple REST API built with Java and SpringBoot that converts JSON data to AVRO format when the schema is given",
+    "title": "JSON to Avro",
+    "description":  "A Java and Spring Boot REST API that converts JSON to Avro using a supplied schema.",
     "url": "https://github.com/dimuthnc/json-to-avro-converter",
     "tags": ["Java","Spring-Boot", "Apache Camel"],
     "date": "2024-12-22",

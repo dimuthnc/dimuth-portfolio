@@ -1,6 +1,10 @@
+import Image from "next/image";
+import { CvNav } from "@/components/cv-nav";
+import { SocialLinks } from "@/components/social-links";
+import { loadProfile } from "@/lib/content";
 import Link from "next/link";
 import CollapsibleSection from "@/components/collapsible-section";
-import { ExternalLink, FileDown, Github, Layers, Linkedin } from "lucide-react";
+import { ExternalLink, FileDown, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { canonical, defaultOgImage } from "@/lib/seo";
 
@@ -136,184 +140,153 @@ const publications = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const profile = await loadProfile();
   return (
-    <div className="fx-shell fx-shell--narrow">
-      <header className="site-pagehead">
-        <p className="fx-eyebrow">About</p>
-        <h1 className="fx-title">Eight years of banking-grade integration, shipped.</h1>
-        <p className="fx-lead mt-5">
-          Senior Software Engineer with 8+ years designing, building, and operating large-scale
-          Java applications in mission-critical environments for global financial institutions.
-          Deep expertise in enterprise integration and middleware (Apache Camel, Kafka, WSO2),
-          application architecture, and JVM performance engineering, with full-stack capability
-          across Spring Boot and ReactJS. I run production systems end to end — CI/CD,
-          observability, and L1–L3 support under strict SLAs — while mentoring engineers and
-          owning delivery.
-        </p>
-        <p className="fx-eyebrow mt-5">
-          Singapore PR
-          <span className="fx-dot" aria-hidden />
-          CKAD
-          <span className="fx-dot" aria-hidden />
-          AWS Certified AI Practitioner
-        </p>
-        <div className="fx-cluster mt-8">
-          <a
-            href="/docs/cv.pdf"
-            download="Dimuth-Menikgamage-CV.pdf"
-            aria-label="Download CV as PDF"
-            className="fx-button"
-          >
-            <FileDown aria-hidden />
-            Download CV
-          </a>
-          <Link
-            href="https://www.linkedin.com/in/dimuththaraka"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open LinkedIn in new tab"
-            className="fx-button fx-button--quiet"
-          >
-            <Linkedin aria-hidden />
-            LinkedIn
-          </Link>
-          <Link
-            href="https://github.com/dimuthnc"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open GitHub in new tab"
-            className="fx-button fx-button--quiet"
-          >
-            <Github aria-hidden />
-            GitHub
-          </Link>
-          <Link href="/portfolio" className="fx-button fx-button--quiet">
-            <Layers aria-hidden />
-            Portfolio
-          </Link>
+    <div className="fx-shell">
+      <header className="site-pagehead studio-cv">
+        <Image src="/images/avatar.jpg" width={108} height={108} alt="" className="rounded-full" />
+        <div className="flex-1">
+          <h1 className="fx-title">{profile.name}<span>.</span></h1>
+          <p className="fx-lead mt-2">{profile.title.split(" @ ")[0]} · Singapore PR</p>
         </div>
+        <a href="/docs/cv.pdf" download="Dimuth-Menikgamage-CV.pdf"
+          aria-label="Download CV as PDF" className="fx-button">
+          Download CV <FileDown aria-hidden />
+        </a>
       </header>
-
-      <div className="fx-stack fx-stack--loose">
-        <CollapsibleSection title="Key skills" id="skills">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {skills.map((s) => (
-              <div key={s.group}>
-                <p className="fx-panel__label mb-3 block">{s.group}</p>
-                <div className="fx-cluster gap-2">
-                  {s.items.map((item) => (
-                    <span key={item} className="fx-tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+      <div className="studio-resume">
+        <aside>
+          <h2 className="fx-eyebrow mb-4">About & CV</h2>
+          <CvNav />
+          <div className="fx-cluster">
+            <SocialLinks links={profile.links} />
+            <Link href="/portfolio" className="fx-link">View projects <ArrowRight aria-hidden /></Link>
           </div>
-        </CollapsibleSection>
+        </aside>
+        <div className="fx-stack min-w-0">
+          <p className="fx-lead mb-3">
+            I’ve spent over eight years building and running Java applications for financial institutions.
+            At WSO2, I co-led delivery of the Open Banking Accelerator. Today I work on integration
+            services at Crédit Agricole CIB.
+          </p>
+          <CollapsibleSection title="Work experience" id="experience" defaultOpen>
+            <ol className="fx-stack list-none p-0 m-0">
+              {experience.map((job) => (
+                <li key={job.company} className="fx-panel">
+                  <div className="fx-panel__head">
+                    <span className="fx-panel__label">{job.role}</span>
+                    <span className="fx-panel__count">{job.period}</span>
+                  </div>
+                  <h3 className="site-h3">{job.company}</h3>
+                  {job.progression ? <p className="fx-prose mt-1">{job.progression}</p> : null}
+                  <ul className="site-facts mt-3">
+                    {job.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </CollapsibleSection>
 
-        <CollapsibleSection title="Work experience" id="experience">
-          <ol className="fx-stack list-none p-0 m-0">
-            {experience.map((job) => (
-              <li key={job.company} className="fx-panel">
-                <div className="fx-panel__head">
-                  <span className="fx-panel__label">{job.role}</span>
-                  <span className="fx-panel__count">{job.period}</span>
+          <CollapsibleSection title="Key skills" id="skills" defaultOpen>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {skills.map((s) => (
+                <div key={s.group}>
+                  <p className="fx-panel__label mb-3 block">{s.group}</p>
+                  <div className="fx-cluster gap-2">
+                    {s.items.map((item) => (
+                      <span key={item} className="fx-tag">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="site-h3">{job.company}</h3>
-                {job.progression ? <p className="fx-prose mt-1">{job.progression}</p> : null}
-                <ul className="site-facts mt-3">
-                  {job.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </CollapsibleSection>
-
-        <CollapsibleSection title="Education" id="education">
-          <div className="fx-panel">
-            <div className="fx-panel__head">
-              <span className="fx-panel__label">B.Sc. (Hons) in Engineering</span>
-              <span className="fx-panel__count">Mar 2013 — Jan 2018</span>
+              ))}
             </div>
-            <h3 className="site-h3">University of Moratuwa, Sri Lanka</h3>
-            <p className="fx-prose mt-2">
-              Computer Science &amp; Engineering — Second Class Upper Division, GPA 3.61 / 4.20.
-            </p>
-            <ul className="site-facts mt-3">
+          </CollapsibleSection>
+
+          <CollapsibleSection title="Education" id="education">
+            <div className="fx-panel">
+              <div className="fx-panel__head">
+                <span className="fx-panel__label">B.Sc. (Hons) in Engineering</span>
+                <span className="fx-panel__count">Mar 2013 — Jan 2018</span>
+              </div>
+              <h3 className="site-h3">University of Moratuwa, Sri Lanka</h3>
+              <p className="fx-prose mt-2">
+                Computer Science &amp; Engineering — Second Class Upper Division, GPA 3.61 / 4.20.
+              </p>
+              <ul className="site-facts mt-3">
+                <li>
+                  Final year project: Spatio-Temporal Forecasting of Dengue Propagation using
+                  Mobility Data — an ML model combining mobile network big data and weather datasets
+                  (Python, scikit-learn, XGBoost, TensorFlow, Apache Spark, Flask).
+                </li>
+              </ul>
+            </div>
+          </CollapsibleSection>
+
+          <CollapsibleSection title="Certifications" id="certifications">
+            <div className="fx-stack">
+              {certifications.map((c) => (
+                <div key={c.name} className="fx-cluster">
+                  <span className="fx-tag">{c.short}</span>
+                  <span className="fx-prose">
+                    {c.name}, {c.date}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CollapsibleSection>
+
+          <CollapsibleSection title="Achievements" id="achievements">
+            <div className="fx-panel">
+              <ul className="site-facts">
+                <li>WSO2 Sustained Outstanding Contribution Award (2019)</li>
+                <li>WSO2 Committer (2018)</li>
+                <li>Mathematics Olympiad, Sri Lanka — High Distinctions (2009, 2010)</li>
+                <li>IEEEXtreme World Rank: 314 (2015), 424 (2016)</li>
+                <li>G.C.E A/L: A grades for all three subjects (Top 2%)</li>
+              </ul>
+            </div>
+          </CollapsibleSection>
+
+          <CollapsibleSection title="Mentoring & leadership" id="leadership">
+            <ul className="site-facts">
               <li>
-                Final year project: Spatio-Temporal Forecasting of Dengue Propagation using
-                Mobility Data — an ML model combining mobile network big data and weather datasets
-                (Python, scikit-learn, XGBoost, TensorFlow, Apache Spark, Flask).
+                Mentored interns and junior engineers throughout my career, particularly as Associate
+                Technical Lead at WSO2 — onboarding new joiners, guiding technical design, conducting
+                code reviews, and supporting their professional development.
+              </li>
+              <li>
+                Led cross-functional initiatives spanning product ownership, release management, and
+                L1–L3 technology operations for client-facing banking deployments.
               </li>
             </ul>
-          </div>
-        </CollapsibleSection>
+          </CollapsibleSection>
 
-        <CollapsibleSection title="Certifications" id="certifications">
-          <div className="fx-stack">
-            {certifications.map((c) => (
-              <div key={c.name} className="fx-cluster">
-                <span className="fx-tag fx-tag--human">{c.short}</span>
-                <span className="fx-prose">
-                  {c.name}, {c.date}
-                </span>
-              </div>
-            ))}
-          </div>
-        </CollapsibleSection>
-
-        {/* Recognition of my own work — amber. */}
-        <CollapsibleSection title="Achievements" id="achievements">
-          <div className="fx-panel fx-panel--human">
-            <ul className="site-facts">
-              <li>WSO2 Sustained Outstanding Contribution Award (2019)</li>
-              <li>WSO2 Committer (2018)</li>
-              <li>Mathematics Olympiad, Sri Lanka — High Distinctions (2009, 2010)</li>
-              <li>IEEEXtreme World Rank: 314 (2015), 424 (2016)</li>
-              <li>G.C.E A/L: A grades for all three subjects (Top 2%)</li>
-            </ul>
-          </div>
-        </CollapsibleSection>
-
-        <CollapsibleSection title="Mentoring & leadership" id="leadership">
-          <ul className="site-facts">
-            <li>
-              Mentored interns and junior engineers throughout my career, particularly as Associate
-              Technical Lead at WSO2 — onboarding new joiners, guiding technical design, conducting
-              code reviews, and supporting their professional development.
-            </li>
-            <li>
-              Led cross-functional initiatives spanning product ownership, release management, and
-              L1–L3 technology operations for client-facing banking deployments.
-            </li>
-          </ul>
-        </CollapsibleSection>
-
-        {/* Things I wrote — amber. */}
-        <CollapsibleSection title="Publications" id="publications">
-          <div className="fx-stack">
-            {publications.map((pub) => (
-              <article key={pub.href} className="fx-panel fx-panel--human">
-                <div className="fx-panel__head">
-                  <span className="fx-panel__label">{pub.venue}</span>
-                </div>
-                <a
-                  className="site-titlelink site-h3 inline-block"
-                  href={pub.href}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  {pub.title}
-                  <ExternalLink aria-hidden className="ml-2 inline size-3.5 align-baseline" />
-                </a>
-              </article>
-            ))}
-          </div>
-        </CollapsibleSection>
+          <CollapsibleSection title="Publications" id="publications">
+            <div className="fx-stack">
+              {publications.map((pub) => (
+                <article key={pub.href} className="fx-panel">
+                  <div className="fx-panel__head">
+                    <span className="fx-panel__label">{pub.venue}</span>
+                  </div>
+                  <a
+                    className="site-titlelink site-h3 inline-block"
+                    href={pub.href}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {pub.title}
+                    <ExternalLink aria-hidden className="ml-2 inline size-3.5 align-baseline" />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </CollapsibleSection>
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono, Sora } from "next/font/google";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
@@ -9,34 +9,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ToasterClient } from "@/components/toaster-client";
 
-/* The four faces the design system declares (theme/tokens.css). next/font
-   self-hosts them; globals.css points the --fx-font-* tokens at these vars. */
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const fontVars = [sora.variable, inter.variable, jetbrainsMono.variable, instrumentSerif.variable].join(" ");
+const display = Manrope({ subsets: ["latin"], weight: "800", variable: "--font-manrope" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm" });
+const fontVars = [display.variable, body.variable].join(" ");
 
 const site = getSiteUrl();
 
@@ -91,12 +66,12 @@ export default function RootLayout({
       <body className="fx-page flex min-h-dvh flex-col">
         <ThemeProvider
           attribute={["class", "data-fx-theme"]}
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
           <Navbar />
-          <main id="content" className="flex-1 py-10 sm:py-14">
+          <main id="content" className="flex-1">
             {children}
           </main>
           <SiteFooter />

@@ -1,4 +1,4 @@
-import { loadBlogs } from "@/lib/content";
+import { articleIndex } from "@/lib/article-index";
 import { BlogList } from "@/components/blog-list";
 import type { Metadata } from "next";
 import { canonical, defaultOgImage } from "@/lib/seo";
@@ -27,26 +27,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const posts = await loadBlogs();
+  const posts = await articleIndex();
   return (
     <div className="fx-shell">
-      <header className="site-pagehead flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <header className="site-pagehead">
         <div>
-          <p className="fx-eyebrow">
-            Writing <span className="fx-dot" aria-hidden /> {posts.length} articles
-          </p>
-          <h1 className="fx-title">Notes from building and running things.</h1>
-          <p className="fx-lead mt-4">Articles, notes, and references — here and on Medium.</p>
+          <h1 className="fx-title">My blog<span>.</span></h1>
+          <p className="fx-lead mt-3">Things I’ve built and what I learned along the way.</p>
         </div>
-        <Link
-          href="/rss.xml"
-          className="fx-button fx-button--quiet shrink-0"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Subscribe via RSS"
-        >
-          <Rss aria-hidden />
-          <span>RSS</span>
+        <Link href="/rss.xml" className="fx-link" target="_blank" rel="noopener" aria-label="Subscribe via RSS">
+          <Rss aria-hidden /> RSS
         </Link>
       </header>
       <BlogList posts={posts} />

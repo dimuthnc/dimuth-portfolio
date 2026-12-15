@@ -1,6 +1,7 @@
 import { loadBlogs, type InternalBlogPost } from "@/lib/content";
 import { notFound } from "next/navigation";
-import { getMdxPost } from "@/lib/mdx";
+import { CodeBlock } from "@/components/code-block";
+import { articleHeadings, getMdxPost } from "@/lib/mdx";
 import TableOfContents from "@/components/toc";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -95,7 +96,8 @@ function ArticleHead({
   tags?: string[];
 }) {
   return (
-    <header className="mb-10">
+    <header className="studio-article-head">
+      <Link href="/blog" className="fx-link mb-7"><ArrowLeft aria-hidden /> All articles</Link>
       <p className="fx-eyebrow">
         Writing
         <span className="fx-dot" aria-hidden />
@@ -107,7 +109,7 @@ function ArticleHead({
           </>
         ) : null}
       </p>
-      <h1 className="fx-title">{title}</h1>
+      <h1 className="fx-title mt-4">{title}</h1>
       {description ? <p className="fx-lead mt-4">{description}</p> : null}
       {tags?.length ? (
         <div className="fx-cluster mt-5">
@@ -144,19 +146,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     return (
       <div className="fx-shell">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
-          <article className="min-w-0">
-            <ArticleHead
-              date={String(frontmatter.date)}
-              meta={readingTimeText || undefined}
-              title={frontmatter.title}
-              description={frontmatter.description}
-              tags={frontmatter.tags}
-            />
+        <ArticleHead
+          date={String(frontmatter.date)}
+          meta={readingTimeText || undefined}
+          title={frontmatter.title}
+          description={frontmatter.description}
+          tags={frontmatter.tags}
+        />
+        <article className="studio-reader">
+          <aside>
+            <TableOfContents toc={toc} />
+          </aside>
+          <div className="min-w-0">
             <div className="site-article">
               <MDXRemote
                 source={content}
-                options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] } }}
+                components={{ pre: CodeBlock }}
+                options={{ mdxOptions: { remarkPlugins: [remarkGfm, articleHeadings], rehypePlugins: [rehypeSlug] } }}
               />
             </div>
             <div className="mt-12 border-t border-rule pt-6">
@@ -165,11 +171,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </Link>
             </div>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
-          </article>
-          <aside className="h-fit lg:sticky lg:top-24">
-            <TableOfContents toc={toc} />
-          </aside>
-        </div>
+          </div>
+        </article>
       </div>
     );
   }

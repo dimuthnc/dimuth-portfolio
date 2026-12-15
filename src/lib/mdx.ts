@@ -7,7 +7,7 @@ import remarkParse from "remark-parse"
 import remarkMdx from "remark-mdx"
 import { visit } from "unist-util-visit"
 import GithubSlugger from "github-slugger"
-import type { Root, Heading, Text, PhrasingContent } from "mdast"
+import type { Root, Heading } from "mdast"
 
 export type TocItem = { id: string; text: string; level: number }
 
@@ -59,16 +59,28 @@ export async function getMdxPost(slug: string): Promise<MdxPost | null> {
   }
 }
 
+// Some older posts use # for sections. Keep the page title as the only h1
+// and apply the same hierarchy to the MDX renderer and its navigation.
+export function articleHeadings() {
+  return (tree: Root) => {
+    if (!tree.children.some(node => node.type === "heading" && node.depth === 1)) return
+    visit(tree, "heading", node => {
+      if (node.depth < 6) node.depth++
+    })
+  }
+}
+
 async function buildToc(markdown: string): Promise<TocItem[]> {
   const tree = unified().use(remarkParse).use(remarkMdx).parse(markdown) as unknown as Root
+  articleHeadings()(tree)
   const headings: TocItem[] = []
   const slugger = new GithubSlugger()
   visit(tree, "heading", (node) => {
     const h = node as Heading
     const depth: number = h.depth || 0
-    if (depth < 2 || depth > 3) return
     const text = collectText(h)
     const id = slugger.slug(text)
+    if (depth < 2 || depth > 3) return
     headings.push({ id, text, level: depth })
   })
   return headings
@@ -76,15 +88,8 @@ async function buildToc(markdown: string): Promise<TocItem[]> {
 
 function collectText(node: Heading): string {
   let text = ""
-  visit(node, "text", (n) => {
-    const t = n as Text
-    text += t.value
-  })
-  // include inlineCode content if present
-  node.children.forEach((child: PhrasingContent) => {
-    if (child.type === "inlineCode") {
-      text += child.value
-    }
+  visit(node, child => {
+    if (child.type === "text" || child.type === "inlineCode") text += child.value
   })
   return text.trim()
 }
